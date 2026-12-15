@@ -92,8 +92,8 @@ document.addEventListener("DOMContentLoaded", function() {
             btn.style.opacity = '0.7';
 
             try {
-                
-                const response = await fetch('/cegu-group/php/contacto.php', {
+                // 👇 RUTA RELATIVA CORREGIDA (funciona en Alwaysdata y local)
+                const response = await fetch('php/contacto.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
@@ -144,38 +144,25 @@ document.addEventListener("DOMContentLoaded", function() {
         });
     }
 
-    // Enviar Registro 
+    // Enviar Registro (Backend)
     if (registerForm) {
         registerForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const btn = registerForm.querySelector('.login__button');
             const originalText = btn.textContent;
 
-            // 👇 CAPTURAMOS LOS VALORES DIRECTAMENTE
-            const inputNombre = document.getElementById('registerName');
-            const inputEmail = document.getElementById('registerEmail');
-            const inputPassword = document.getElementById('registerPassword');
-
             const data = {
-                nombre: inputNombre ? inputNombre.value.trim() : '',
-                email: inputEmail ? inputEmail.value.trim() : '',
-                password: inputPassword ? inputPassword.value.trim() : ''
+                nombre: document.getElementById('registerName').value,
+                email: document.getElementById('registerEmail').value,
+                password: document.getElementById('registerPassword').value
             };
-
-            // Comprobación rápida en consola (puedes borrar esto luego)
-            console.log("Datos a enviar:", data);
-
-            // Si por alguna razón el navegador no leyó los datos, avisamos
-            if (!data.nombre || !data.email || !data.password) {
-                alert("Por favor, llena todos los campos.");
-                return; // Detiene el envío
-            }
 
             btn.textContent = 'Registrando...';
             btn.style.opacity = '0.7';
 
             try {
-                const response = await fetch('/cegu-group/php/registro.php', {
+                // 👇 RUTA RELATIVA CORREGIDA (funciona en Alwaysdata y local)
+                const response = await fetch('php/registro.php', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(data)
@@ -199,6 +186,7 @@ document.addEventListener("DOMContentLoaded", function() {
             btn.style.opacity = '1';
         });
     }
+
     // Enviar Login (Simulado)
     if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
@@ -395,4 +383,4 @@ document.addEventListener("DOMContentLoaded", function() {
         footerYear.textContent = new Date().getFullYear();
     }
 
-}); 
+}); // <- Cierre del DOMContentLoaded principal
